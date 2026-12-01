@@ -3,212 +3,206 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agencia de Viajes y Encomiendas</title>
+<title>ViajaExpress · Pasajes y Encomiendas</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
-:root{--bg:#f4f6fb;--card:#fff;--tx:#1b2438;--mut:#6b7590;--pri:#1d4ed8;--ok:#16a34a;--bad:#dc2626;--bd:#e3e8f2}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--tx)}
-header{background:var(--pri);color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
-header h1{font-size:18px;margin:0}nav{display:flex;flex-wrap:wrap;gap:6px}
-button,.btn{background:var(--pri);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:14px;cursor:pointer}
-nav button{background:rgba(255,255,255,.18)}nav button.on{background:#fff;color:var(--pri)}
-button.sec{background:#e8edf9;color:var(--pri)}main{max-width:980px;margin:16px auto;padding:0 12px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:14px}
-h2{margin:0 0 12px;font-size:17px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
-label{font-size:12px;color:var(--mut);display:block;margin-bottom:3px}
-input,select{width:100%;padding:9px;border:1px solid var(--bd);border-radius:8px;font-size:14px;background:#fff}
-.view{display:none}.view.on{display:block}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
-.trip{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--bd);border-radius:10px;padding:10px;margin-top:8px}
-.bus{display:inline-block;border:3px solid #94a3b8;border-radius:24px 24px 10px 10px;padding:18px 14px;background:#f8fafc}
-.seats{display:grid;grid-template-columns:repeat(2,46px) 26px repeat(2,46px);gap:8px}
-.seat{height:46px;border-radius:8px;border:0;color:#fff;font-weight:700;padding:0}
-.seat.free{background:var(--ok)}.seat.occ{background:var(--bad);cursor:not-allowed}.seat.sel{outline:3px solid #000}
-.gap{grid-column:3}.leg span{display:inline-block;width:14px;height:14px;border-radius:4px;margin:0 4px -2px 10px}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:12px;z-index:9}
-.modal.on{display:flex}.modal .card{width:100%;max-width:420px;max-height:92vh;overflow:auto;margin:0}
-.badge{padding:3px 9px;border-radius:99px;background:#e8edf9;color:var(--pri);font-size:12px;font-weight:600}
-table{width:100%;border-collapse:collapse}td,th{padding:7px;border-bottom:1px solid var(--bd);text-align:left;font-size:14px}
+:root{--bg:#f5f6fb;--card:#fff;--tx:#0f172a;--mut:#64748b;--pri:#4f46e5;--pri2:#7c3aed;--bd:#e5e7f0;--ok:#16a34a;--bad:#e11d48;--soft:#eef0ff}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1020;--card:#141a2e;--tx:#e8ecf8;--mut:#93a0bd;--bd:#242c47;--soft:#1d2447}}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--tx)}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 16px;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--pri),var(--pri2));transition:.15s}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}button.sec{background:var(--soft);color:var(--pri)}button.del{background:var(--bad)}button.sm{padding:6px 10px;font-size:12px}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--bd);border-radius:10px;font:inherit;background:var(--card);color:var(--tx)}
+input:focus,select:focus{outline:2px solid var(--pri);border-color:transparent}label{font-size:12px;font-weight:600;color:var(--mut);display:block;margin:10px 0 4px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+h2{margin:0 0 4px;font-size:18px}.sub{color:var(--mut);font-size:13px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--pri);font-size:12px;font-weight:700}.badge.ok{background:var(--ok);color:#fff}
+.hero{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;padding:28px 20px 70px}.hero .in,.wrap{max-width:980px;margin:0 auto}
+.hero .in{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}.hero h1{font-size:30px;margin:30px 0 4px}.hero button{background:rgba(255,255,255,.2)}
+.wrap{padding:0 14px;margin-top:-50px}
+.trip{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--bd);border-radius:12px;padding:12px;margin-top:10px}
+/* app */
+#app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{background:var(--card);border-right:1px solid var(--bd);padding:18px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.logo{font-weight:800;font-size:18px;padding:4px 10px 16px;background:linear-gradient(135deg,var(--pri),var(--pri2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.mi{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;color:var(--tx);font-weight:500}
+.mi:hover{background:var(--soft);transform:none}.mi.on{background:var(--soft);color:var(--pri);font-weight:700}
+.who{margin-top:auto;border-top:1px solid var(--bd);padding:12px 8px;font-size:13px}
+.top{display:flex;align-items:center;gap:12px;padding:14px 22px;border-bottom:1px solid var(--bd);background:var(--card)}#burger{display:none;padding:8px 12px}
+.content{padding:22px;max-width:1000px}.view{display:none}.view.on{display:block}
+.kpi{border-radius:14px;padding:16px;background:var(--soft)}.kpi b{display:block;font-size:24px;margin-top:4px}.kpi span{font-size:12px;color:var(--mut);font-weight:600}
+table{width:100%;border-collapse:collapse}th{font-size:12px;color:var(--mut);text-align:left;text-transform:uppercase}td,th{padding:10px 8px;border-bottom:1px solid var(--bd);font-size:14px}.tw{overflow:auto}
+.bus{display:inline-block;border:3px solid var(--bd);border-radius:36px 36px 12px 12px;padding:22px 16px;background:var(--bg)}
+.seats{display:grid;grid-template-columns:repeat(2,48px) 28px repeat(2,48px);gap:9px}
+.seat{height:48px;border-radius:10px;padding:0;font-weight:800}.seat.free{background:var(--ok)}.seat.occ{background:var(--bad);opacity:.85;cursor:not-allowed}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin:0 4px -1px 12px}
+.modal{position:fixed;inset:0;background:rgba(8,12,28,.6);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:12px;z-index:30}
+.modal.on{display:flex}.modal .card{width:100%;max-width:440px;max-height:92vh;overflow:auto;margin:0}
+#login .card{max-width:820px;display:grid;grid-template-columns:1fr 1fr;padding:0;overflow:hidden}.lh{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;padding:32px}.lf{padding:32px}
+#toasts{position:fixed;right:14px;bottom:14px;z-index:60;display:flex;flex-direction:column;gap:8px}.t{background:#0f172a;color:#fff;padding:11px 16px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.3);max-width:320px;font-size:14px}.t.e{background:var(--bad)}
 #ticket{display:none}
+@media(max-width:800px){#app{grid-template-columns:1fr}aside{position:fixed;z-index:20;left:-270px;width:250px;transition:.2s}aside.open{left:0}#burger{display:block}#login .card{grid-template-columns:1fr}.lh{display:none}.content{padding:14px}}
 @media print{@page{size:80mm auto;margin:3mm}body>*:not(#ticket){display:none!important}
-#ticket{display:block;width:72mm;font:12px monospace;color:#000}#ticket h3,#ticket p{margin:2px 0;text-align:center}
+#ticket{display:block;width:72mm;font:12px monospace;color:#000;background:#fff}#ticket h3,#ticket p{margin:2px 0;text-align:center}
 #ticket .l{display:flex;justify-content:space-between}#ticket hr{border:0;border-top:1px dashed #000}#ticket .qr{display:flex;justify-content:center;margin:6px 0}}
 </style>
 </head>
 <body>
-<header><h1>🚌 Agencia de Viajes y Encomiendas</h1>
-<nav id="nav"></nav></header>
-<main>
 <!-- PÚBLICO -->
-<section id="v-pub" class="view on">
- <div class="card"><h2>Horarios de viaje</h2>
-  <div class="row"><div><label>Origen</label><input id="p-o"></div><div><label>Destino</label><input id="p-d"></div>
-  <div><label>Fecha</label><input id="p-f" type="date"></div><button onclick="buscarViajes()">Buscar</button></div>
-  <div id="p-res"></div></div>
- <div class="card"><h2>Rastrear encomienda</h2>
-  <div class="row"><div><label>Código de rastreo</label><input id="r-c" placeholder="ENC-XXXXXX"></div><button onclick="rastrear()">Rastrear</button></div>
-  <div id="r-res"></div></div>
-</section>
-<!-- ASIENTOS -->
-<section id="v-asi" class="view"><div class="card"><h2>Venta de pasajes</h2>
- <div class="row"><div style="min-width:260px"><label>Viaje</label><select id="a-v" onchange="cargarMapa()"></select></div>
- <button class="sec" onclick="cargarViajes()">Actualizar</button></div>
- <p class="leg"><span style="background:var(--ok)"></span>Libre<span style="background:var(--bad)"></span>Ocupado</p>
- <div style="overflow:auto;text-align:center"><div class="bus"><div class="seats" id="map"></div></div></div></div></section>
-<!-- ENCOMIENDA -->
-<section id="v-enc" class="view"><div class="card"><h2>Registrar encomienda</h2>
- <div class="grid">
-  <div><label>Origen</label><input id="e-o"></div><div><label>Destino</label><input id="e-d"></div>
-  <div><label>Remitente</label><input id="e-rn"></div><div><label>DNI remitente</label><input id="e-rd" maxlength="8" inputmode="numeric"></div>
-  <div><label>Destinatario</label><input id="e-dn"></div><div><label>DNI destinatario</label><input id="e-dd" maxlength="8" inputmode="numeric"></div>
-  <div><label>Teléfono destinatario</label><input id="e-dt" inputmode="tel"></div><div><label>Descripción</label><input id="e-ds"></div>
-  <div><label>Peso (kg)</label><input id="e-p" type="number" min="0.1" step="0.1" oninput="calc()"></div>
-  <div><label>Costo (S/) — editable</label><input id="e-c" type="number" min="0" step="0.5"></div>
-  <div><label>Pago</label><select id="e-pg"><option>Pagado</option><option>Por Cobrar</option></select></div></div>
- <p style="color:var(--mut);font-size:12px">Tarifa sugerida: S/ 5 base + S/ 2 por kg (cambia TARIFA en el código).</p>
- <button onclick="regEnc()">Registrar e imprimir ticket</button></div></section>
-<!-- ENTREGAS -->
-<section id="v-ent" class="view"><div class="card"><h2>Control de entregas</h2>
- <div class="row"><div><label>Código o DNI del destinatario</label><input id="b-q"></div><button onclick="buscarEnc()">Buscar</button></div>
- <div id="b-res"></div></div></section>
-<!-- CAJA -->
-<section id="v-caj" class="view"><div class="card"><h2>Cierre de caja</h2>
- <div class="row"><div><label>Fecha</label><input id="c-f" type="date"></div>
- <div id="c-sw" style="display:none"><label>Sede (vacío = todas)</label><input id="c-s"></div><button onclick="verCaja()">Consultar</button>
- <button class="sec" onclick="window.print()" style="display:none">Imprimir</button></div><div id="c-res"></div></div></section>
-</main>
+<div id="pub"><div class="hero"><div class="in"><b style="font-size:20px">🚌 ViajaExpress</b><button onclick="abrir('login')">Acceso personal</button></div>
+<div class="in"><div><h1>Viaja y envía con confianza</h1><p style="opacity:.9;margin:0">Consulta horarios y rastrea tu encomienda en tiempo real.</p></div></div></div>
+<div class="wrap">
+ <div class="card"><h2>Horarios de viaje</h2><p class="sub">Busca salidas programadas</p>
+  <div class="row"><div><label>Origen</label><input id="p-o"></div><div><label>Destino</label><input id="p-d"></div><div><label>Fecha</label><input id="p-f" type="date"></div><button onclick="buscarViajes()">Buscar</button></div><div id="p-res"></div></div>
+ <div class="card"><h2>Rastrear encomienda</h2><p class="sub">Ingresa tu código de rastreo</p>
+  <div class="row"><div><label>Código</label><input id="r-c" placeholder="ENC-XXXXXX"></div><button onclick="rastrear()">Rastrear</button></div><div id="r-res"></div></div></div></div>
 
-<!-- LOGIN -->
-<div class="modal" id="m-login"><div class="card"><h2>Ingreso del personal</h2>
- <label>Usuario</label><input id="l-u"><label style="margin-top:8px">Contraseña</label><input id="l-p" type="password" onkeydown="if(event.key==='Enter')login()">
- <div class="row" style="margin-top:12px"><button onclick="login()">Ingresar</button><button class="sec" onclick="cerrar('m-login')">Cancelar</button></div></div></div>
-<!-- VENTA -->
-<div class="modal" id="m-venta"><div class="card"><h2 id="v-tit"></h2>
- <label>DNI</label><input id="v-dni" maxlength="8" inputmode="numeric"><label style="margin-top:8px">Nombre completo</label><input id="v-nom">
- <label style="margin-top:8px">Teléfono</label><input id="v-tel" inputmode="tel"><label style="margin-top:8px">Método de pago</label>
- <select id="v-met"><option>Efectivo</option><option>Yape</option><option>Plin</option><option>Tarjeta</option></select>
- <div class="row" style="margin-top:12px"><button onclick="vender()">Vender e imprimir</button><button class="sec" onclick="cerrar('m-venta')">Cancelar</button></div></div></div>
-<div id="ticket"></div>
+<!-- APP -->
+<div id="app" hidden>
+<aside id="side"><div class="logo">🚌 ViajaExpress</div><div id="menu"></div>
+ <div class="who"><b id="w-n"></b><br><span class="badge" id="w-r"></span> <small id="w-s" style="color:var(--mut)"></small><br><br><button class="sec sm" onclick="logout()">Cerrar sesión</button></div></aside>
+<div><div class="top"><button id="burger" class="sec" onclick="$('side').classList.toggle('open')">☰</button><h2 id="ttl" style="margin:0"></h2></div>
+<div class="content">
+ <section class="view" id="v-dash"><div class="row" style="margin-bottom:12px"><div><label>Fecha</label><input id="d-f" type="date" onchange="dash()"></div></div><div class="grid" id="kpis"></div><div class="card" style="margin-top:16px"><h2>Ingresos por método (pasajes)</h2><div id="d-m" class="tw"></div></div></section>
+ <section class="view" id="v-asi"><div class="card"><h2>Venta de pasajes</h2><p class="sub">Elige un viaje y toca un asiento libre</p>
+  <div class="row"><div style="min-width:260px;flex:1"><label>Viaje</label><select id="a-v" onchange="cargarMapa()"></select></div><button class="sec" onclick="cargarViajes()">Actualizar</button></div>
+  <p class="leg"><i style="background:var(--ok)"></i>Libre<i style="background:var(--bad)"></i>Ocupado</p><div style="text-align:center;overflow:auto"><div class="bus"><div class="seats" id="map"></div></div></div></div></section>
+ <section class="view" id="v-enc"><div class="card"><h2>Registrar encomienda</h2><p class="sub">Se imprime un ticket de 80 mm con código QR</p><div class="grid">
+  <div><label>Origen</label><input id="e-o"></div><div><label>Destino</label><input id="e-d"></div><div><label>Remitente</label><input id="e-rn"></div><div><label>DNI remitente</label><input id="e-rd" maxlength="8" inputmode="numeric"></div>
+  <div><label>Destinatario</label><input id="e-dn"></div><div><label>DNI destinatario</label><input id="e-dd" maxlength="8" inputmode="numeric"></div><div><label>Teléfono destinatario</label><input id="e-dt" inputmode="tel"></div><div><label>Descripción</label><input id="e-ds"></div>
+  <div><label>Peso (kg)</label><input id="e-p" type="number" min="0.1" step="0.1" oninput="calc()"></div><div><label>Costo S/ (editable)</label><input id="e-c" type="number" min="0" step="0.5"></div>
+  <div><label>Pago</label><select id="e-pg"><option>Pagado</option><option>Por Cobrar</option></select></div></div><br><button onclick="regEnc()">Registrar e imprimir</button></div></section>
+ <section class="view" id="v-ent"><div class="card"><h2>Control de entregas</h2><p class="sub">Busca por código o DNI del destinatario</p>
+  <div class="row"><div style="flex:1"><label>Código o DNI</label><input id="b-q" onkeydown="if(event.key==='Enter')buscarEnc()"></div><button onclick="buscarEnc()">Buscar</button></div><div id="b-res"></div></div></section>
+ <section class="view" id="v-caj"><div class="card"><h2>Cierre de caja</h2><div class="row"><div><label>Fecha</label><input id="c-f" type="date"></div><div id="c-sw" hidden><label>Sede (vacío = todas)</label><input id="c-s"></div><button onclick="verCaja()">Consultar</button></div><div id="c-res" class="tw"></div></div></section>
+ <section class="view" id="v-via"><div class="card"><div class="row" style="justify-content:space-between"><div><h2>Viajes y salidas</h2><p class="sub">Programa rutas, horarios y precios</p></div><button onclick="editV(-1)">+ Nuevo viaje</button></div><div class="tw" id="via-t"></div></div></section>
+ <section class="view" id="v-usr"><div class="card"><div class="row" style="justify-content:space-between"><div><h2>Usuarios y permisos</h2><p class="sub">Cada rol accede solo a sus funciones</p></div><button onclick="editU(-1)">+ Nuevo usuario</button></div><div class="tw" id="usr-t"></div></div>
+  <div class="card"><h2>Funciones por rol</h2><div class="tw"><table><tr><th>Rol</th><th>Puede</th></tr><tr><td><span class="badge">Admin</span></td><td>Todo: panel, pasajes, encomiendas, entregas, caja, viajes y usuarios</td></tr><tr><td><span class="badge">Vendedor</span></td><td>Panel, venta de pasajes, registro de encomiendas y caja de su sede</td></tr><tr><td><span class="badge">Almacen</span></td><td>Registro de encomiendas, cambio de estado y entregas con clave</td></tr></table></div></div></section>
+</div></div></div>
+
+<!-- MODALES -->
+<div class="modal" id="login"><div class="card"><div class="lh"><h2 style="font-size:26px">Bienvenido 👋</h2><p style="opacity:.9">Gestiona pasajes, encomiendas y caja desde un solo lugar.</p></div>
+ <div class="lf"><h2>Iniciar sesión</h2><label>Usuario</label><input id="l-u" autocomplete="username"><label>Contraseña</label><input id="l-p" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()">
+ <div class="row" style="margin-top:16px"><button onclick="login()">Ingresar</button><button class="sec" onclick="cerrar('login')">Cancelar</button></div></div></div></div>
+<div class="modal" id="m-venta"><div class="card"><h2 id="v-tit"></h2><label>DNI</label><input id="v-dni" maxlength="8" inputmode="numeric"><label>Nombre completo</label><input id="v-nom"><label>Teléfono</label><input id="v-tel" inputmode="tel">
+ <label>Método de pago</label><select id="v-met"><option>Efectivo</option><option>Yape</option><option>Plin</option><option>Tarjeta</option></select><div class="row" style="margin-top:16px"><button onclick="vender()">Vender e imprimir</button><button class="sec" onclick="cerrar('m-venta')">Cancelar</button></div></div></div>
+<div class="modal" id="m-usr"><div class="card"><h2 id="u-tit">Usuario</h2><label>Usuario</label><input id="u-u"><label>Nombre completo</label><input id="u-n"><label>Agencia / sede</label><input id="u-s">
+ <label>Rol</label><select id="u-r"><option>Vendedor</option><option>Almacen</option><option>Admin</option></select><label id="u-pl">Contraseña</label><input id="u-p" type="password" autocomplete="new-password">
+ <div class="row" style="margin-top:16px"><button onclick="saveU()">Guardar</button><button class="sec" onclick="cerrar('m-usr')">Cancelar</button></div></div></div>
+<div class="modal" id="m-via"><div class="card"><h2>Viaje</h2><input id="x-id" type="hidden"><div class="grid"><div><label>Origen</label><input id="x-o"></div><div><label>Destino</label><input id="x-d"></div><div><label>Fecha</label><input id="x-f" type="date"></div><div><label>Hora</label><input id="x-h" type="time"></div>
+ <div><label>Precio S/</label><input id="x-p" type="number" step="0.5"></div><div><label>Asientos</label><input id="x-t" type="number" min="1" max="80" value="40"></div><div><label>Placa del bus</label><input id="x-b"></div>
+ <div><label>Estado</label><select id="x-e"><option>Programado</option><option>En Ruta</option><option>Finalizado</option></select></div></div><div class="row" style="margin-top:16px"><button onclick="saveV()">Guardar</button><button class="sec" onclick="cerrar('m-via')">Cancelar</button></div></div></div>
+<div id="toasts"></div><div id="ticket"></div>
 
 <script>
-const API = 'https://script.google.com/macros/s/AKfycbzSNMlm2urji932kc04ihAzCIlE7k9MhVJM7PdT3prvcemaqGNN8n0rnljrKcJztr20DA/exec';          // URL /exec de Apps Script
+const API = 'PEGA_AQUI_LA_URL_DEL_WEB_APP';
 const TARIFA = { base: 5, porKg: 2 };
-let S = JSON.parse(sessionStorage.getItem('s') || 'null'), VIAJES = [], SEL = null;
+const MENU = { dash:['📊','Panel'], asi:['🎫','Pasajes'], enc:['📦','Encomiendas'], ent:['✅','Entregas'], caj:['💰','Caja'], via:['🗓️','Viajes'], usr:['👥','Usuarios'] };
+const PERMS = { Admin:['dash','asi','enc','ent','caj','via','usr'], Vendedor:['dash','asi','enc','caj'], Almacen:['enc','ent'] };
+let S = JSON.parse(sessionStorage.getItem('s') || 'null'), VIAJES = [], SEL = null, US = [], VA = [];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money = n => 'S/ ' + Number(n).toFixed(2);
-const abrir = id => $(id).classList.add('on'), cerrar = id => $(id).classList.remove('on');
-
+const money = n => 'S/ ' + Number(n).toFixed(2), abrir = id => $(id).classList.add('on'), cerrar = id => $(id).classList.remove('on');
+function toast(m, e) { const t = document.createElement('div'); t.className = 't' + (e ? ' e' : ''); t.textContent = m; $('toasts').append(t); setTimeout(() => t.remove(), 3800); }
 async function api(action, d = {}) {
-  const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain' },
-    body: JSON.stringify({ action, token: S && S.token, ...d }) });
-  const j = await r.json();
-  if (!j.ok) { if (/Sesión expirada/.test(j.error)) logout(); throw j.error; }
-  return j.data;
+  const r = await fetch(API, { method:'POST', headers:{'Content-Type':'text/plain'}, body: JSON.stringify({ action, token: S && S.token, ...d }) });
+  const j = await r.json(); if (!j.ok) { if (/Sesión expirada/.test(j.error)) logout(); throw j.error; } return j.data;
 }
-const run = async f => { try { await f(); } catch (e) { alert(e); } };
+const run = async f => { try { await f(); } catch (e) { toast(e, 1); } };
 
-/* Navegación */
-function nav() {
-  const t = [['pub','Inicio']];
-  if (S) { if (S.rol !== 'Almacen') t.push(['asi','Pasajes']); t.push(['enc','Encomiendas'], ['ent','Entregas']); if (S.rol !== 'Almacen') t.push(['caj','Caja']); }
-  $('nav').innerHTML = t.map(([k, n]) => `<button data-k="${k}" onclick="show('${k}')">${n}</button>`).join('') +
-    (S ? `<button onclick="logout()">Salir (${esc(S.nombre)})</button>` : `<button onclick="abrir('m-login')">Personal</button>`);
+/* Sesión y menú por rol */
+function entrar() {
+  $('pub').hidden = true; $('app').hidden = false; $('w-n').textContent = S.nombre; $('w-r').textContent = S.rol; $('w-s').textContent = S.sede;
+  $('c-sw').hidden = S.rol !== 'Admin'; $('e-o').value = S.sede;
+  $('menu').innerHTML = PERMS[S.rol].map(k => `<button class="mi" data-k="${k}" onclick="show('${k}')">${MENU[k][0]} ${MENU[k][1]}</button>`).join('');
+  show(PERMS[S.rol][0]);
 }
+function login() { run(async () => { S = await api('login', { user: $('l-u').value, pass: $('l-p').value });
+  sessionStorage.setItem('s', JSON.stringify(S)); $('l-p').value = ''; cerrar('login'); entrar(); toast('Bienvenido, ' + S.nombre); }); }
+function logout() { S = null; sessionStorage.removeItem('s'); $('app').hidden = true; $('pub').hidden = false; }
 function show(k) {
+  if (!S || !PERMS[S.rol].includes(k)) return;
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + k));
-  document.querySelectorAll('#nav button[data-k]').forEach(b => b.classList.toggle('on', b.dataset.k === k));
-  if (k === 'asi') cargarViajes();
-  if (k === 'enc' && !$('e-o').value) $('e-o').value = S.sede;
+  document.querySelectorAll('.mi').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+  $('ttl').textContent = MENU[k][1]; $('side').classList.remove('open');
+  ({ dash, asi: cargarViajes, via: cargarV, usr: cargarU })[k]?.();
 }
-function login() { run(async () => {
-  S = await api('login', { user: $('l-u').value, pass: $('l-p').value });
-  sessionStorage.setItem('s', JSON.stringify(S)); $('l-p').value = ''; cerrar('m-login'); nav();
-  $('c-sw').style.display = S.rol === 'Admin' ? '' : 'none'; show(S.rol === 'Almacen' ? 'ent' : 'asi'); }); }
-function logout() { S = null; sessionStorage.removeItem('s'); nav(); show('pub'); }
 
 /* Público */
-function buscarViajes() { run(async () => {
-  const v = await api('viajes', { origen: $('p-o').value, destino: $('p-d').value, fecha: $('p-f').value });
-  $('p-res').innerHTML = v.length ? v.map(x => `<div class="trip"><div><b>${esc(x.origen)} → ${esc(x.destino)}</b><br>
-    <small>${esc(x.fecha)} · ${esc(x.hora)} · Bus ${esc(x.placa)}</small></div>
-    <div style="text-align:right"><b>${money(x.precio)}</b><br><span class="badge">${x.libres} asientos libres</span></div></div>`).join('')
-    : '<p>No hay viajes programados con esos datos.</p>'; }); }
-function rastrear() { run(async () => {
-  const r = await api('rastreo', { codigo: $('r-c').value });
-  const pasos = ['En Origen','En Ruta','En Destino','Entregado'], i = pasos.indexOf(r.estado);
-  $('r-res').innerHTML = `<p><b>${esc(r.codigo)}</b> · ${esc(r.origen)} → ${esc(r.destino)}<br>Destinatario: ${esc(r.destinatario)} · Registrada: ${esc(r.fecha)} · ${esc(r.pago)}</p>
-   <div class="row">${pasos.map((p, k) => `<span class="badge" style="${k <= i ? 'background:var(--ok);color:#fff' : ''}">${p}</span>`).join('')}</div>`; }); }
+function buscarViajes() { run(async () => { const v = await api('viajes', { origen:$('p-o').value, destino:$('p-d').value, fecha:$('p-f').value });
+  $('p-res').innerHTML = v.length ? v.map(x => `<div class="trip"><div><b>${esc(x.origen)} → ${esc(x.destino)}</b><br><small>${esc(x.fecha)} · ${esc(x.hora)} · Bus ${esc(x.placa)}</small></div>
+   <div style="text-align:right"><b>${money(x.precio)}</b><br><span class="badge">${x.libres} libres</span></div></div>`).join('') : '<p class="sub">No hay viajes programados con esos datos.</p>'; }); }
+function rastrear() { run(async () => { const r = await api('rastreo', { codigo:$('r-c').value }), P = ['En Origen','En Ruta','En Destino','Entregado'], i = P.indexOf(r.estado);
+  $('r-res').innerHTML = `<p><b>${esc(r.codigo)}</b> · ${esc(r.origen)} → ${esc(r.destino)}<br><small>Destinatario: ${esc(r.destinatario)} · ${esc(r.fecha)} · ${esc(r.pago)}</small></p>
+   <div class="row">${P.map((p, k) => `<span class="badge ${k <= i ? 'ok' : ''}">${p}</span>`).join('')}</div>`; }); }
 
-/* Mapa de asientos */
-function cargarViajes() { run(async () => {
-  VIAJES = await api('viajes', {});
-  $('a-v').innerHTML = VIAJES.map(v => `<option value="${esc(v.id)}">${esc(v.origen)}→${esc(v.destino)} · ${esc(v.fecha)} ${esc(v.hora)} · ${money(v.precio)}</option>`).join('');
-  cargarMapa(); }); }
-function cargarMapa() { run(async () => {
-  const v = VIAJES.find(x => x.id == $('a-v').value); if (!v) { $('map').innerHTML = '<p>Sin viajes</p>'; return; }
-  const occ = await api('asientos', { id: v.id }); let h = '';
-  for (let n = 1; n <= v.total; n++) {
-    h += `<button class="seat ${occ.includes(n) ? 'occ' : 'free'}" ${occ.includes(n) ? 'disabled' : `onclick="elegir(${n})"`}>${n}</button>`;
-    if (n % 4 === 2) h += '<span></span>';
-  }
+/* Panel */
+function dash() { run(async () => { const r = await api('caja', { fecha:$('d-f').value, sede:'' }), t = r.totales;
+  $('kpis').innerHTML = [['Ingresos totales', money(r.total)], ['Pasajes vendidos', t.nPasajes], ['Encomiendas registradas', t.nEnc], ['Por cobrar', money(t.porCobrar)]].map(([a, b]) => `<div class="kpi"><span>${a}</span><b>${b}</b></div>`).join('');
+  $('d-m').innerHTML = '<table>' + (Object.entries(r.porMetodo).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${money(v)}</td></tr>`).join('') || '<tr><td>Sin ventas</td></tr>') + '</table>'; }); }
+
+/* Pasajes */
+function cargarViajes() { run(async () => { VIAJES = await api('viajes', {});
+  $('a-v').innerHTML = VIAJES.map(v => `<option value="${esc(v.id)}">${esc(v.origen)} → ${esc(v.destino)} · ${esc(v.fecha)} ${esc(v.hora)} · ${money(v.precio)}</option>`).join(''); cargarMapa(); }); }
+function cargarMapa() { run(async () => { const v = VIAJES.find(x => x.id == $('a-v').value); if (!v) { $('map').innerHTML = '<p class="sub">Sin viajes programados</p>'; return; }
+  const occ = await api('asientos', { id:v.id }); let h = '';
+  for (let n = 1; n <= v.total; n++) { h += `<button class="seat ${occ.includes(n) ? 'occ' : 'free'}" ${occ.includes(n) ? 'disabled' : `onclick="elegir(${n})"`}>${n}</button>`; if (n % 4 === 2) h += '<span></span>'; }
   $('map').innerHTML = h; }); }
-function elegir(n) { const v = VIAJES.find(x => x.id == $('a-v').value); SEL = { v, n };
-  $('v-tit').textContent = `Asiento ${n} · ${v.origen} → ${v.destino} · ${money(v.precio)}`;
+function elegir(n) { const v = VIAJES.find(x => x.id == $('a-v').value); SEL = { v, n }; $('v-tit').textContent = `Asiento ${n} · ${v.origen} → ${v.destino} · ${money(v.precio)}`;
   ['v-dni','v-nom','v-tel'].forEach(i => $(i).value = ''); abrir('m-venta'); }
-function vender() { run(async () => {
-  const b = await api('vender', { id: SEL.v.id, asiento: SEL.n, dni: $('v-dni').value, nombre: $('v-nom').value, telefono: $('v-tel').value, metodo: $('v-met').value });
-  cerrar('m-venta'); cargarMapa();
-  imprimir(`<h3>BOLETO DE VIAJE</h3><p>${esc(b.sede)}</p><hr>
-   <div class="l"><span>Boleto</span><b>${esc(b.ID_Boleto)}</b></div><div class="l"><span>Ruta</span><span>${esc(b.origen)}-${esc(b.destino)}</span></div>
-   <div class="l"><span>Salida</span><span>${esc(b.fecha)} ${esc(b.hora)}</span></div><div class="l"><span>Bus</span><span>${esc(b.placa)}</span></div>
-   <div class="l"><span>Asiento</span><b>${b.Numero_Asiento}</b></div><hr><p>${esc(b.Nombre_Pasajero)}</p><p>DNI ${esc(b.DNI_Pasajero)}</p><hr>
-   <div class="l"><span>${esc(b.Metodo_Pago)}</span><b>${money(b.Precio_Pagado)}</b></div><p>${esc(b.Fecha_Venta)}</p>`, b.ID_Boleto); }); }
+function vender() { run(async () => { const b = await api('vender', { id:SEL.v.id, asiento:SEL.n, dni:$('v-dni').value, nombre:$('v-nom').value, telefono:$('v-tel').value, metodo:$('v-met').value });
+  cerrar('m-venta'); cargarMapa(); toast('Pasaje vendido: asiento ' + b.Numero_Asiento);
+  imprimir(`<h3>BOLETO DE VIAJE</h3><p>${esc(b.sede)}</p><hr><div class="l"><span>Boleto</span><b>${esc(b.ID_Boleto)}</b></div><div class="l"><span>Ruta</span><span>${esc(b.origen)}-${esc(b.destino)}</span></div>
+   <div class="l"><span>Salida</span><span>${esc(b.fecha)} ${esc(b.hora)}</span></div><div class="l"><span>Bus</span><span>${esc(b.placa)}</span></div><div class="l"><span>Asiento</span><b>${b.Numero_Asiento}</b></div><hr>
+   <p>${esc(b.Nombre_Pasajero)}</p><p>DNI ${esc(b.DNI_Pasajero)}</p><hr><div class="l"><span>${esc(b.Metodo_Pago)}</span><b>${money(b.Precio_Pagado)}</b></div><p>${esc(b.Fecha_Venta)}</p>`, b.ID_Boleto); }); }
+function imprimir(h, qr) { $('ticket').innerHTML = h + '<div class="qr" id="qr"></div>'; new QRCode($('qr'), { text:qr, width:110, height:110 }); setTimeout(() => window.print(), 300); }
 
 /* Encomiendas */
 function calc() { const p = Number($('e-p').value); if (p > 0) $('e-c').value = (TARIFA.base + TARIFA.porKg * p).toFixed(2); }
-function regEnc() { run(async () => {
-  const e = await api('encomienda', { origen: $('e-o').value, destino: $('e-d').value, remitente: $('e-rn').value, remitenteDni: $('e-rd').value,
-    destinatario: $('e-dn').value, destinatarioDni: $('e-dd').value, telefono: $('e-dt').value, descripcion: $('e-ds').value,
-    peso: $('e-p').value, costo: $('e-c').value, pago: $('e-pg').value });
-  imprimir(`<h3>ENCOMIENDA</h3><hr><div class="l"><span>Código</span><b>${esc(e.Codigo_Rastreo)}</b></div>
-   <div class="l"><span>CLAVE RETIRO</span><b style="font-size:16px">${esc(e.Clave_Retiro)}</b></div><hr>
-   <p>${esc(e.Origen)} → ${esc(e.Destino)}</p><div class="l"><span>Remit.</span><span>${esc(e.Remitente_Nombre)}</span></div>
-   <div class="l"><span>Dest.</span><span>${esc(e.Destinatario_Nombre)}</span></div><div class="l"><span>Paquete</span><span>${esc(e.Descripcion_Paquete)}</span></div>
-   <div class="l"><span>Peso</span><span>${e.Peso_Kg} kg</span></div><hr><div class="l"><span>${esc(e.Estado_Pago)}</span><b>${money(e.Costo_Envio)}</b></div>
-   <p>${esc(e.Fecha_Registro)}</p><p>Rastree en la web con su código</p>`, e.Codigo_Rastreo);
+function regEnc() { run(async () => { const e = await api('encomienda', { origen:$('e-o').value, destino:$('e-d').value, remitente:$('e-rn').value, remitenteDni:$('e-rd').value, destinatario:$('e-dn').value,
+  destinatarioDni:$('e-dd').value, telefono:$('e-dt').value, descripcion:$('e-ds').value, peso:$('e-p').value, costo:$('e-c').value, pago:$('e-pg').value });
+  toast('Encomienda ' + e.Codigo_Rastreo + ' registrada');
+  imprimir(`<h3>ENCOMIENDA</h3><hr><div class="l"><span>Código</span><b>${esc(e.Codigo_Rastreo)}</b></div><div class="l"><span>CLAVE RETIRO</span><b style="font-size:16px">${esc(e.Clave_Retiro)}</b></div><hr>
+   <p>${esc(e.Origen)} → ${esc(e.Destino)}</p><div class="l"><span>Remit.</span><span>${esc(e.Remitente_Nombre)}</span></div><div class="l"><span>Dest.</span><span>${esc(e.Destinatario_Nombre)}</span></div>
+   <div class="l"><span>Paquete</span><span>${esc(e.Descripcion_Paquete)}</span></div><div class="l"><span>Peso</span><span>${e.Peso_Kg} kg</span></div><hr><div class="l"><span>${esc(e.Estado_Pago)}</span><b>${money(e.Costo_Envio)}</b></div><p>${esc(e.Fecha_Registro)}</p>`, e.Codigo_Rastreo);
   ['e-d','e-rn','e-rd','e-dn','e-dd','e-dt','e-ds','e-p','e-c'].forEach(i => $(i).value = ''); }); }
-function imprimir(html, qr) {
-  $('ticket').innerHTML = html + '<div class="qr" id="qr"></div>';
-  new QRCode($('qr'), { text: qr, width: 110, height: 110 });
-  setTimeout(() => window.print(), 300);
-}
 
 /* Entregas */
-function buscarEnc() { run(async () => {
-  const r = await api('buscar', { q: $('b-q').value });
-  $('b-res').innerHTML = r.length ? r.map(e => `<div class="trip" style="display:block"><b>${esc(e.Codigo_Rastreo)}</b> · ${esc(e.Origen)} → ${esc(e.Destino)}
-   <span class="badge">${esc(e.Estado_Envio)}</span> <span class="badge">${esc(e.Estado_Pago)} ${money(e.Costo_Envio)}</span><br>
+function buscarEnc() { run(async () => { const r = await api('buscar', { q:$('b-q').value }), alm = ['Admin','Almacen'].includes(S.rol);
+  $('b-res').innerHTML = r.length ? r.map(e => { const c = esc(e.Codigo_Rastreo); return `<div class="trip" style="display:block"><b>${c}</b> · ${esc(e.Origen)} → ${esc(e.Destino)} <span class="badge">${esc(e.Estado_Envio)}</span> <span class="badge">${esc(e.Estado_Pago)} ${money(e.Costo_Envio)}</span><br>
    <small>${esc(e.Remitente_Nombre)} → ${esc(e.Destinatario_Nombre)} (DNI ${esc(e.Destinatario_DNI)}) · ${esc(e.Descripcion_Paquete)}</small>
-   ${e.Estado_Envio === 'Entregado' ? '' : `<div class="row" style="margin-top:8px">
-    <button class="sec" onclick="cambiar('${esc(e.Codigo_Rastreo)}','En Ruta')">En Ruta</button>
-    <button class="sec" onclick="cambiar('${esc(e.Codigo_Rastreo)}','En Destino')">En Destino</button>
-    <input id="k-${esc(e.Codigo_Rastreo)}" placeholder="Clave 4 dígitos" maxlength="4" style="width:130px" inputmode="numeric">
-    <button onclick="cambiar('${esc(e.Codigo_Rastreo)}','Entregado')">Entregar</button></div>`}</div>`).join('') : '<p>Sin resultados.</p>'; }); }
-function cambiar(c, estado) { run(async () => {
-  await api('estado', { codigo: c, estado, clave: estado === 'Entregado' ? $('k-' + c).value : '' }); buscarEnc(); }); }
+   ${alm && e.Estado_Envio !== 'Entregado' ? `<div class="row" style="margin-top:10px"><button class="sec sm" onclick="cambiar('${c}','En Ruta')">En Ruta</button><button class="sec sm" onclick="cambiar('${c}','En Destino')">En Destino</button>
+   <input id="k-${c}" placeholder="Clave de 4 dígitos" maxlength="4" inputmode="numeric" style="width:150px"><button class="sm" onclick="cambiar('${c}','Entregado')">Entregar</button></div>` : ''}</div>`; }).join('') : '<p class="sub">Sin resultados.</p>'; }); }
+function cambiar(c, estado) { run(async () => { await api('estado', { codigo:c, estado, clave: estado === 'Entregado' ? $('k-' + c).value : '' }); toast('Estado: ' + estado); buscarEnc(); }); }
 
 /* Caja */
-function verCaja() { run(async () => {
-  const r = await api('caja', { fecha: $('c-f').value, sede: $('c-s').value }), t = r.totales;
-  $('c-res').innerHTML = `<p>Fecha <b>${esc(r.fecha)}</b> · Sede <b>${esc(r.sede)}</b></p><table>
-   <tr><th>Pasajes por método</th><th></th></tr>${Object.entries(r.porMetodo).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${money(v)}</td></tr>`).join('') || '<tr><td colspan=2>Sin ventas</td></tr>'}
-   <tr><td><b>Total pasajes (${t.nPasajes})</b></td><td><b>${money(t.pasajes)}</b></td></tr>
-   <tr><td>Encomiendas pagadas (${t.nEnc} registradas)</td><td>${money(t.encPagadas)}</td></tr>
-   <tr><td>Encomiendas por cobrar</td><td>${money(t.porCobrar)}</td></tr>
-   <tr><td><b>TOTAL INGRESOS</b></td><td><b>${money(r.total)}</b></td></tr></table>`; }); }
+function verCaja() { run(async () => { const r = await api('caja', { fecha:$('c-f').value, sede:$('c-s').value }), t = r.totales;
+  $('c-res').innerHTML = `<p class="sub">Fecha ${esc(r.fecha)} · Sede ${esc(r.sede)}</p><table><tr><th>Pasajes por método</th><th></th></tr>${Object.entries(r.porMetodo).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${money(v)}</td></tr>`).join('') || '<tr><td colspan=2>Sin ventas</td></tr>'}
+   <tr><td><b>Total pasajes (${t.nPasajes})</b></td><td><b>${money(t.pasajes)}</b></td></tr><tr><td>Encomiendas pagadas (${t.nEnc} registradas)</td><td>${money(t.encPagadas)}</td></tr>
+   <tr><td>Encomiendas por cobrar</td><td>${money(t.porCobrar)}</td></tr><tr><td><b>TOTAL INGRESOS</b></td><td><b>${money(r.total)}</b></td></tr></table>`; }); }
 
-$('c-f').value = new Date().toLocaleDateString('en-CA'); nav();
-if (S) { $('c-sw').style.display = S.rol === 'Admin' ? '' : 'none'; }
+/* Admin: usuarios */
+function cargarU() { run(async () => { US = await api('usuarios');
+  $('usr-t').innerHTML = '<table><tr><th>Usuario</th><th>Nombre</th><th>Sede</th><th>Rol</th><th></th></tr>' + US.map((u, i) => `<tr><td>${esc(u.usuario)}</td><td>${esc(u.nombre)}</td><td>${esc(u.sede)}</td><td><span class="badge">${esc(u.rol)}</span></td>
+   <td><button class="sec sm" onclick="editU(${i})">Editar</button> <button class="del sm" onclick="delU(${i})">Eliminar</button></td></tr>`).join('') + '</table>'; }); }
+function editU(i) { const u = US[i] || { usuario:'', nombre:'', sede:S.sede, rol:'Vendedor' }; $('u-tit').textContent = i < 0 ? 'Nuevo usuario' : 'Editar usuario';
+  $('u-u').value = u.usuario; $('u-u').disabled = i >= 0; $('u-n').value = u.nombre; $('u-s').value = u.sede; $('u-r').value = u.rol; $('u-p').value = '';
+  $('u-pl').textContent = i < 0 ? 'Contraseña (mín. 6)' : 'Nueva contraseña (vacío = no cambiar)'; abrir('m-usr'); }
+function saveU() { run(async () => { await api('guardarUsuario', { usuario:$('u-u').value, nombre:$('u-n').value, sede:$('u-s').value, rol:$('u-r').value, password:$('u-p').value }); cerrar('m-usr'); toast('Usuario guardado'); cargarU(); }); }
+function delU(i) { if (confirm('¿Eliminar a ' + US[i].usuario + '?')) run(async () => { await api('eliminarUsuario', { usuario:US[i].usuario }); toast('Usuario eliminado'); cargarU(); }); }
+
+/* Admin: viajes */
+function cargarV() { run(async () => { VA = await api('viajesAdmin');
+  $('via-t').innerHTML = '<table><tr><th>Ruta</th><th>Salida</th><th>Precio</th><th>Asientos</th><th>Bus</th><th>Estado</th><th></th></tr>' + VA.map((v, i) => `<tr><td>${esc(v.origen)} → ${esc(v.destino)}</td><td>${esc(v.fecha)} ${esc(v.hora)}</td><td>${money(v.precio)}</td><td>${v.total}</td><td>${esc(v.placa)}</td><td><span class="badge">${esc(v.estado)}</span></td>
+   <td><button class="sec sm" onclick="editV(${i})">Editar</button></td></tr>`).join('') + '</table>'; }); }
+function editV(i) { const v = VA[i] || { id:'', origen:S.sede, destino:'', fecha:'', hora:'', precio:'', total:40, placa:'', estado:'Programado' };
+  [['x-id','id'],['x-o','origen'],['x-d','destino'],['x-f','fecha'],['x-h','hora'],['x-p','precio'],['x-t','total'],['x-b','placa'],['x-e','estado']].forEach(([a, b]) => $(a).value = v[b]); abrir('m-via'); }
+function saveV() { run(async () => { await api('guardarViaje', { id:$('x-id').value, origen:$('x-o').value, destino:$('x-d').value, fecha:$('x-f').value, hora:$('x-h').value, precio:$('x-p').value, total:$('x-t').value, placa:$('x-b').value, estado:$('x-e').value });
+  cerrar('m-via'); toast('Viaje guardado'); cargarV(); }); }
+
+$('d-f').value = $('c-f').value = new Date().toLocaleDateString('en-CA');
+if (S) entrar();
 </script>
 </body>
 </html>
