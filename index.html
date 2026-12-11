@@ -20,7 +20,7 @@ input:focus,select:focus{outline:0;border-color:var(--pri);box-shadow:0 0 0 4px 
 h2{margin:0 0 4px;font-size:19px;letter-spacing:-.2px}.sub{color:var(--mut);font-size:13px;margin:0 0 14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
 .badge{display:inline-block;padding:4px 11px;border-radius:99px;background:var(--soft);color:var(--pri);font-size:12px;font-weight:700}.badge.ok{background:var(--ok);color:#fff}.badge.low{background:#fff1f2;color:#e11d48}
-.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#3b3be0,#7c3aed 60%,#a855f7);color:#fff;padding:26px 20px 96px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;padding:26px 20px 96px}
 .hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.1)}.hero:before{width:380px;height:380px;right:-80px;top:-140px}.hero:after{width:240px;height:240px;left:-60px;bottom:-110px}
 .hero .in,.wrap{max-width:1000px;margin:0 auto;position:relative}.hero .in{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
 .hero h1{font-size:clamp(28px,5vw,44px);margin:38px 0 8px;line-height:1.1;letter-spacing:-1px}.hero h1 span{background:linear-gradient(90deg,#fde68a,#fbcfe8);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -31,7 +31,7 @@ h2{margin:0 0 4px;font-size:19px;letter-spacing:-.2px}.sub{color:var(--mut);font
 .trip .tt b{font-size:22px;display:block}.trip small{color:var(--mut)}.rt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700}.rt em{flex:1;min-width:30px;max-width:90px;height:2px;background:repeating-linear-gradient(90deg,var(--pri) 0 6px,transparent 6px 10px)}.rt small{width:100%;font-weight:500}
 .pr{text-align:right}.pr b{display:block;font-size:20px;color:var(--pri);margin-bottom:4px}
 #app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
-aside{background:linear-gradient(180deg,#171c4d,#0c1030);color:#c7cef3;padding:20px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+aside{background:linear-gradient(180deg,color-mix(in srgb,var(--pri) 30%,#0b1030),#0a0e26);color:#c7cef3;padding:20px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
 .logo{font-weight:800;font-size:20px;padding:4px 12px 20px;color:#fff;letter-spacing:-.3px}
 .mi{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;color:#b9c1ec;font-weight:500;box-shadow:none;border-radius:12px;padding:12px 14px}
 .mi:hover{background:rgba(255,255,255,.08);transform:none;box-shadow:none;color:#fff}.mi.on{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;font-weight:700;box-shadow:0 10px 20px -10px rgba(139,92,246,.9)}
@@ -59,7 +59,7 @@ table{width:100%;border-collapse:collapse}th{font-size:11px;color:var(--mut);tex
 .modal{position:fixed;inset:0;background:rgba(8,12,34,.62);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:12px;z-index:30}
 .modal.on{display:flex}.modal .card{width:100%;max-width:450px;max-height:92vh;overflow:auto;margin:0;animation:pop .22s ease}
 #login .card{max-width:840px;display:grid;grid-template-columns:1fr 1fr;padding:0;overflow:hidden}
-.lh{position:relative;overflow:hidden;background:linear-gradient(135deg,#3b3be0,#7c3aed 60%,#a855f7);color:#fff;padding:38px;display:flex;flex-direction:column;justify-content:flex-end;min-height:360px}
+.lh{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;padding:38px;display:flex;flex-direction:column;justify-content:flex-end;min-height:360px}
 .lh:before{content:"🚌";position:absolute;top:26px;left:34px;font-size:46px}.lh:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.12);right:-70px;top:-70px}.lh h2{font-size:30px}
 .lf{padding:38px}
 #toasts{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;flex-direction:column;gap:8px}.t{background:#111936;color:#fff;padding:12px 18px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.35);max-width:330px;font-size:14px;border-left:4px solid var(--ok);animation:up .25s}.t.e{background:#be123c;border-left-color:#fecdd3}
@@ -72,21 +72,21 @@ table{width:100%;border-collapse:collapse}th{font-size:11px;color:var(--mut);tex
 </head>
 <body>
 <!-- PÚBLICO -->
-<div id="pub"><div class="hero"><div class="in"><b style="font-size:20px">🚌 ViajaExpress</b><button onclick="abrir('login')">Acceso personal</button></div>
-<div class="in"><div><h1>Viaja y envía <span>con confianza</span></h1><p>Consulta horarios y rastrea tu encomienda en tiempo real.</p><div class="pills"><span>🎫 Pasajes</span><span>📦 Encomiendas</span><span>🔎 Rastreo en vivo</span></div></div></div></div>
+<div id="pub"><div class="hero"><div class="in"><b style="font-size:20px" id="br-pub">🚌 ViajaExpress</b><button onclick="abrir('login')">Acceso personal</button></div>
+<div class="in"><div><h1 id="br-h">Viaja y envía <span>con confianza</span></h1><p>Consulta horarios y rastrea tu encomienda en tiempo real.</p><div class="pills"><span>🎫 Pasajes</span><span>📦 Encomiendas</span><span>🔎 Rastreo en vivo</span></div></div></div></div>
 <div class="wrap">
- <div class="card"><h2>Horarios de viaje</h2><p class="sub">Busca salidas programadas</p>
+ <div class="card" id="card-viajes"><h2>Horarios de viaje</h2><p class="sub">Busca salidas programadas</p>
   <div class="row"><div><label>Origen</label><input id="p-o"></div><div><label>Destino</label><input id="p-d"></div><div><label>Fecha</label><input id="p-f" type="date"></div><button onclick="buscarViajes()">Buscar</button></div><div id="p-res"></div></div>
  <div class="card"><h2>Rastrear encomienda</h2><p class="sub">Ingresa tu código de rastreo</p>
   <div class="row"><div><label>Código</label><input id="r-c" placeholder="ENC-XXXXXX"></div><button onclick="rastrear()">Rastrear</button></div><div id="r-res"></div></div></div></div>
 
 <!-- APP -->
 <div id="app" hidden>
-<aside id="side"><div class="logo">🚌 ViajaExpress</div><div id="menu"></div>
+<aside id="side"><div class="logo" id="br-logo">🚌 ViajaExpress</div><div id="menu"></div>
  <div class="who"><b id="w-n"></b><br><span class="badge" id="w-r"></span> <small id="w-s" style="color:var(--mut)"></small><br><br><button class="sec sm" onclick="logout()">Cerrar sesión</button></div></aside>
 <div><div class="top"><button id="burger" class="sec" onclick="$('side').classList.toggle('open')">☰</button><h2 id="ttl" style="margin:0"></h2></div>
 <div class="content">
- <section class="view" id="v-dash"><div class="greet"><h2 id="gr"></h2><p class="sub">Resumen de actividad de la agencia</p></div><div class="row" style="margin-bottom:14px"><div><label>Fecha</label><input id="d-f" type="date" onchange="dash()"></div></div><div class="grid" id="kpis"></div><div class="card" style="margin-top:16px"><h2>Ingresos por método (pasajes)</h2><div id="d-m" class="tw"></div></div></section>
+ <section class="view" id="v-dash"><div class="greet"><h2 id="gr"></h2><p class="sub">Resumen de actividad de la agencia</p></div><div class="row" style="margin-bottom:14px"><div><label>Fecha</label><input id="d-f" type="date" onchange="dash()"></div></div><div class="grid" id="kpis"></div><div class="card" id="share" style="margin-top:16px"><h2>Enlace público de tu agencia</h2><p class="sub">Compártelo con tus clientes para ver horarios y rastrear encomiendas con tu marca</p><div class="row"><div style="flex:1;min-width:220px"><input id="sh-u" readonly></div><button class="sec" onclick="copiar()">Copiar enlace</button></div></div><div class="card" style="margin-top:16px"><h2>Ingresos por método (pasajes)</h2><div id="d-m" class="tw"></div></div></section>
  <section class="view" id="v-asi"><div class="card"><h2>Venta de pasajes</h2><p class="sub">Elige un viaje y toca un asiento libre</p>
   <div class="row"><div style="min-width:260px;flex:1"><label>Viaje</label><select id="a-v" onchange="cargarMapa()"></select></div><button class="sec" onclick="cargarViajes()">Actualizar</button></div>
   <p class="leg"><i style="background:var(--ok)"></i>Libre<i style="background:var(--bad)"></i>Ocupado</p><div style="text-align:center;overflow:auto"><div id="buses" style="display:flex;gap:20px;justify-content:center;flex-wrap:wrap"></div></div></div><div class="card"><div class="row" style="justify-content:space-between"><div><h2>Pasajes vendidos</h2><p class="sub">Boletos, cambios y anulaciones</p></div><button class="sec" onclick="manifiesto()">🖨️ Manifiesto</button></div><div class="tw" id="a-list"></div></div></section>
@@ -101,17 +101,18 @@ table{width:100%;border-collapse:collapse}th{font-size:11px;color:var(--mut);tex
  <section class="view" id="v-via"><div class="card"><div class="row" style="justify-content:space-between"><div><h2>Viajes y salidas</h2><p class="sub">Programa rutas, horarios y precios</p></div><button onclick="editV(-1)">+ Nuevo viaje</button></div><div class="tw" id="via-t"></div></div></section>
  <section class="view" id="v-usr"><div class="card"><div class="row" style="justify-content:space-between"><div><h2>Usuarios y permisos</h2><p class="sub">Cada rol accede solo a sus funciones</p></div><button onclick="editU(-1)">+ Nuevo usuario</button></div><div class="tw" id="usr-t"></div></div>
   <div class="card"><h2>Funciones por rol</h2><div class="tw"><table><tr><th>Rol</th><th>Puede</th></tr><tr><td><span class="badge">Admin</span></td><td>Todo: panel, pasajes, encomiendas, entregas, caja, viajes y usuarios</td></tr><tr><td><span class="badge">Vendedor</span></td><td>Panel, venta de pasajes, registro de encomiendas y caja de su sede</td></tr><tr><td><span class="badge">Almacen</span></td><td>Registro de encomiendas, cambio de estado y entregas con clave</td></tr></table></div></div></section>
+ <section class="view" id="v-emp"><div class="card"><div class="row" style="justify-content:space-between"><div><h2>Empresas clientes</h2><p class="sub">Cada empresa ve solo sus datos y su propia marca</p></div><button onclick="editE(-1)">+ Nueva empresa</button></div><div class="tw" id="emp-t"></div></div></section>
  <section class="view" id="v-abo"><div class="card"><h2>Control de abordaje</h2><p class="sub">Escanea el QR del boleto o escribe su código</p><div class="row"><div style="flex:1;min-width:200px"><label>Código del boleto</label><input id="ab-c" placeholder="BOL-XXXX" onkeydown="if(event.key==='Enter')abordar()"></div><button onclick="abordar()">Validar</button><button class="sec" onclick="escanear()">📷 Escanear</button></div><video id="ab-v" playsinline style="display:none;width:100%;max-width:360px;border-radius:14px;margin-top:12px"></video><div id="ab-r"></div></div></section>
  <section class="view" id="v-his"><div class="card"><h2>Historial de actividad</h2><p class="sub">Últimos 200 movimientos: ventas, anulaciones, cambios, abordajes, envíos y administración</p><div class="tw" id="his-t"></div></div></section>
 </div></div></div>
 
 <!-- MODALES -->
-<div class="modal" id="login"><div class="card"><div class="lh"><h2 style="font-size:26px">Bienvenido 👋</h2><p style="opacity:.9">Gestiona pasajes, encomiendas y caja desde un solo lugar.</p></div>
+<div class="modal" id="login"><div class="card"><div class="lh"><h2 id="br-lh" style="font-size:26px">Bienvenido 👋</h2><p style="opacity:.9">Gestiona pasajes, encomiendas y caja desde un solo lugar.</p></div>
  <div class="lf"><h2>Iniciar sesión</h2><label>Usuario</label><input id="l-u" autocomplete="username"><label>Contraseña</label><input id="l-p" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()">
  <div class="row" style="margin-top:16px"><button onclick="login()">Ingresar</button><button class="sec" onclick="cerrar('login')">Cancelar</button></div></div></div></div>
 <div class="modal" id="m-venta"><div class="card"><h2 id="v-tit"></h2><label>DNI</label><input id="v-dni" maxlength="8" inputmode="numeric"><label>Nombre completo</label><input id="v-nom"><label>Teléfono</label><input id="v-tel" inputmode="tel"><label>Tipo de pasajero</label><select id="v-tip"><option value="Adulto">Adulto (precio normal)</option><option value="Niño">Niño (-50%)</option><option value="Estudiante">Estudiante (-20%)</option></select>
  <label>Método de pago</label><select id="v-met"><option>Efectivo</option><option>Yape</option><option>Plin</option><option>Tarjeta</option></select><div class="row" style="margin-top:16px"><button onclick="vender()">Vender e imprimir</button><button class="sec" onclick="cerrar('m-venta')">Cancelar</button></div></div></div>
-<div class="modal" id="m-usr"><div class="card"><h2 id="u-tit">Usuario</h2><label>Usuario</label><input id="u-u"><label>Nombre completo</label><input id="u-n"><label>Agencia / sede</label><input id="u-s">
+<div class="modal" id="m-usr"><div class="card"><h2 id="u-tit">Usuario</h2><div id="u-ew"><label>Empresa</label><select id="u-e"></select></div><label>Usuario</label><input id="u-u"><label>Nombre completo</label><input id="u-n"><label>Agencia / sede</label><input id="u-s">
  <label>Rol</label><select id="u-r"><option>Vendedor</option><option>Almacen</option><option>Admin</option></select><label id="u-pl">Contraseña</label><input id="u-p" type="password" autocomplete="new-password">
  <div class="row" style="margin-top:16px"><button onclick="saveU()">Guardar</button><button class="sec" onclick="cerrar('m-usr')">Cancelar</button></div></div></div>
 <div class="modal" id="m-via"><div class="card"><h2>Viaje</h2><input id="x-id" type="hidden"><div class="grid"><div><label>Origen</label><input id="x-o"></div><div><label>Destino</label><input id="x-d"></div><div><label>Fecha</label><input id="x-f" type="date"></div><div><label>Hora</label><input id="x-h" type="time"></div>
@@ -120,14 +121,18 @@ table{width:100%;border-collapse:collapse}th{font-size:11px;color:var(--mut);tex
 <div class="modal" id="m-bol"><div class="card" style="max-width:380px;text-align:center"><h2>🎫 Boleto de viaje</h2><canvas id="bol-c" style="width:100%;border-radius:14px;border:1px solid var(--bd);margin-top:8px"></canvas><div class="row" style="margin-top:14px;justify-content:center"><button onclick="printB()">🖨️ Imprimir</button><button class="sec" onclick="dlB()">⬇️ Descargar</button><button style="background:#25d366;box-shadow:none" onclick="waB()">WhatsApp</button></div><button class="sec sm" style="margin-top:12px" onclick="cerrar('m-bol')">Cerrar</button></div></div>
 <div class="modal" id="m-enc"><div class="card" style="max-width:380px;text-align:center"><h2>📦 Encomienda registrada</h2><p class="sub">Código de rastreo</p><h2 id="en-c" style="color:var(--pri)"></h2><p class="sub">Clave de retiro</p><h2 id="en-k"></h2>
  <div class="row" style="justify-content:center;margin-top:14px"><button onclick="printE()">🖨️ Imprimir ticket</button><button style="background:#25d366;box-shadow:none" onclick="waE()">WhatsApp</button></div><button class="sec sm" style="margin-top:12px" onclick="cerrar('m-enc')">Cerrar</button></div></div>
+<div class="modal" id="m-emp"><div class="card"><h2>Empresa</h2><input id="em-id" type="hidden"><label>Nombre de la empresa</label><input id="em-n"><label>Eslogan (opcional)</label><input id="em-s"><label>URL del logo (opcional, https)</label><input id="em-l" placeholder="https://...">
+ <div class="grid"><div><label>Color de marca</label><input id="em-c" type="color" value="#5b5bf0" style="height:46px;padding:4px"></div><div><label>Estado</label><select id="em-e"><option>Activo</option><option>Suspendido</option></select></div><div><label>Licencia vence</label><input id="em-v" type="date"></div></div>
+ <div class="row" style="margin-top:16px"><button onclick="saveE()">Guardar</button><button class="sec" onclick="cerrar('m-emp')">Cancelar</button></div></div></div>
 <div id="toasts"></div><div id="ticket"></div>
 
 <script>
-const API = 'https://script.google.com/macros/s/AKfycbyhP0gRKwsXM5YsKFNUVJR3bkzfKv9pR2Ft56mSuGafx6tMDp_t3XfXhrH_gUnBWHfg/exec';
+const API = 'https://script.google.com/macros/s/AKfycbwa2yLtvP2ynvPa24CutxJPB-yNx5cS3w_KtbiiCOwIk4lQUxEkyxTQWzzQtYBaN_Q3-g/exec';
 const TARIFA = { base: 5, porKg: 2 };
-const MENU = { dash:['📊','Panel'],abo:['📲','Abordaje'],his:['🧾','Historial'], asi:['🎫','Pasajes'], enc:['📦','Encomiendas'], ent:['✅','Entregas'], caj:['💰','Caja'], via:['🗓️','Viajes'], usr:['👥','Usuarios'] };
-const PERMS = { Admin:['dash','asi','abo','enc','ent','caj','via','usr','his'], Vendedor:['dash','asi','abo','enc','caj'], Almacen:['enc','ent'] };
+const MENU = { emp:['🏢','Empresas'],dash:['📊','Panel'],abo:['📲','Abordaje'],his:['🧾','Historial'], asi:['🎫','Pasajes'], enc:['📦','Encomiendas'], ent:['✅','Entregas'], caj:['💰','Caja'], via:['🗓️','Viajes'], usr:['👥','Usuarios'] };
+const PERMS = { SuperAdmin:['emp','usr'], Admin:['dash','asi','abo','enc','ent','caj','via','usr','his'], Vendedor:['dash','asi','abo','enc','caj'], Almacen:['enc','ent'] };
 let S = JSON.parse(sessionStorage.getItem('s') || 'null'), VIAJES = [], SEL = null, US = [], VA = [];
+let BR = { nombre:'ViajaExpress', logo:'', color:'#5b5bf0', eslogan:'' }, EID = (new URLSearchParams(location.search).get('e') || '').toUpperCase(), EM = [];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = n => 'S/ ' + Number(n).toFixed(2), abrir = id => $(id).classList.add('on'), cerrar = id => $(id).classList.remove('on');
@@ -140,26 +145,26 @@ const run = async f => { try { await f(); } catch (e) { toast(e, 1); } };
 
 /* Sesión y menú por rol */
 function entrar() {
-  $('pub').hidden = true; $('app').hidden = false; $('w-n').textContent = S.nombre; $('w-r').textContent = S.rol; $('w-s').textContent = S.sede;
-  $('c-sw').hidden = S.rol !== 'Admin'; $('e-o').value = S.sede;
+  marca(S.rol === 'SuperAdmin' ? null : S.empresa); $('pub').hidden = true; $('app').hidden = false; $('w-n').textContent = S.nombre; $('w-r').textContent = S.rol; $('w-s').textContent = S.sede;
+  $('c-sw').hidden = S.rol !== 'Admin'; $('e-o').value = S.sede; $('share').hidden = S.rol !== 'Admin'; $('sh-u').value = location.origin + location.pathname + '?e=' + S.emp;
   $('menu').innerHTML = PERMS[S.rol].map(k => `<button class="mi" data-k="${k}" onclick="show('${k}')">${MENU[k][0]} ${MENU[k][1]}</button>`).join('');
   show(PERMS[S.rol][0]);
 }
 function login() { run(async () => { S = await api('login', { user: $('l-u').value, pass: $('l-p').value });
   sessionStorage.setItem('s', JSON.stringify(S)); $('l-p').value = ''; cerrar('login'); entrar(); toast('Bienvenido, ' + S.nombre); }); }
-function logout() { S = null; sessionStorage.removeItem('s'); $('app').hidden = true; $('pub').hidden = false; }
+function logout() { S = null; sessionStorage.removeItem('s'); $('app').hidden = true; $('pub').hidden = false; initPub(); }
 function show(k) {
   if (!S || !PERMS[S.rol].includes(k)) return;
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + k));
   document.querySelectorAll('.mi').forEach(b => b.classList.toggle('on', b.dataset.k === k));
   $('ttl').textContent = MENU[k][1]; $('side').classList.remove('open');
-  ({ dash, asi: cargarViajes, via: cargarV, usr: cargarU, his: cargarH })[k]?.();
+  ({ dash, asi: cargarViajes, via: cargarV, usr: cargarU, his: cargarH, emp: cargarEmp })[k]?.();
 }
 
 /* Público */
-function buscarViajes() { run(async () => { const v = await api('viajes', { origen:$('p-o').value, destino:$('p-d').value, fecha:$('p-f').value });
+function buscarViajes() { run(async () => { const v = await api('viajes', { e:EID, origen:$('p-o').value, destino:$('p-d').value, fecha:$('p-f').value });
   $('p-res').innerHTML = v.length ? v.map(x => `<div class="trip"><div class="tt"><b>${esc(x.hora)}</b><small>${esc(x.fecha)}</small></div><div class="rt"><span>${esc(x.origen)}</span><em></em><span>${esc(x.destino)}</span><small>Bus ${esc(x.placa)}</small></div><div class="pr"><b>${money(x.precio)}</b><span class="badge ${x.libres<6?'low':''}">${x.libres} libres</span></div></div>`).join('') : '<p class="sub">No hay viajes programados con esos datos.</p>'; }); }
-function rastrear() { run(async () => { const r = await api('rastreo', { codigo:$('r-c').value }), P = ['En Origen','En Ruta','En Destino','Entregado'], i = P.indexOf(r.estado);
+function rastrear() { run(async () => { const r = await api('rastreo', { e:EID, codigo:$('r-c').value }), P = ['En Origen','En Ruta','En Destino','Entregado'], i = P.indexOf(r.estado);
   $('r-res').innerHTML = `<p><b>${esc(r.codigo)}</b> · ${esc(r.origen)} → ${esc(r.destino)}<br><small>Destinatario: ${esc(r.destinatario)} · ${esc(r.fecha)} · ${esc(r.pago)}</small></p>
    <div class="steps">${P.map((p, k) => `<div class="st ${k <= i ? 'on' : ''}"><i>${k <= i ? '✓' : k + 1}</i><span>${p}</span></div>`).join('')}</div>`; }); }
 
@@ -192,7 +197,7 @@ function anularB(i) { const b = LP[i], m = prompt('Motivo de anulación del bole
 function cambiarA(i) { const b = LP[i], n = prompt('Nuevo asiento para ' + b.Nombre_Pasajero + ' (actual ' + b.Numero_Asiento + '):'); if (!n) return;
   run(async () => { await api('cambiarAsiento', { boleto:b.ID_Boleto, asiento:n }); toast('Asiento cambiado a ' + n); cargarMapa(); }); }
 function manifiesto() { if (!LP.length) return toast('No hay pasajeros en este viaje', 1); const v = LP[0], w = window.open('', '_blank'); if (!w) return toast('Permite las ventanas emergentes para imprimir', 1);
-  w.document.write(`<html><head><title>Manifiesto</title><style>body{font:14px Arial;margin:24px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #999;padding:6px;text-align:left}h2{margin:0}</style></head><body><h2>MANIFIESTO DE PASAJEROS</h2>
+  w.document.write(`<html><head><title>Manifiesto</title><style>body{font:14px Arial;margin:24px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #999;padding:6px;text-align:left}h2{margin:0}</style></head><body><h2>${esc(BR.nombre)} · MANIFIESTO DE PASAJEROS</h2>
    <p>${esc(v.origen)} → ${esc(v.destino)} · ${esc(v.fecha)} ${esc(v.hora)} · Bus ${esc(v.placa)} · ${LP.length} pasajeros</p><table><tr><th>Asiento</th><th>Pasajero</th><th>DNI</th><th>Tipo</th><th>Teléfono</th><th>Abordó</th></tr>
    ${LP.map(b => `<tr><td>${b.Numero_Asiento}</td><td>${esc(b.Nombre_Pasajero)}</td><td>${esc(b.DNI_Pasajero)}</td><td>${esc(b.Tipo)}</td><td>${esc(b.Telefono)}</td><td>${b.Abordado ? '✔ ' + esc(b.Abordado) : '☐'}</td></tr>`).join('')}</table><br><p>Chofer: ____________________ &nbsp; Firma: ______________</p></body></html>`);
   w.document.close(); setTimeout(() => w.print(), 300); }
@@ -208,11 +213,11 @@ async function escanear() { if (!('BarcodeDetector' in window)) return toast('Es
 function cargarH() { run(async () => { const L = await api('auditoria');
   $('his-t').innerHTML = '<table><tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Detalle</th></tr>' + L.map(x => `<tr><td>${esc(x.fecha)}</td><td>${esc(x.usuario)}</td><td><span class="badge">${esc(x.accion)}</span></td><td>${esc(x.detalle)}</td></tr>`).join('') + '</table>'; }); }
 function printE() { const e = E;
-  imprimir(`<h3>ENCOMIENDA</h3><hr><div class="l"><span>Código</span><b>${esc(e.Codigo_Rastreo)}</b></div><div class="l"><span>CLAVE RETIRO</span><b style="font-size:16px">${esc(e.Clave_Retiro)}</b></div><hr>
+  imprimir(`<h3>${esc(BR.nombre)}</h3><p>ENCOMIENDA</p><hr><div class="l"><span>Código</span><b>${esc(e.Codigo_Rastreo)}</b></div><div class="l"><span>CLAVE RETIRO</span><b style="font-size:16px">${esc(e.Clave_Retiro)}</b></div><hr>
    <p>${esc(e.Origen)} → ${esc(e.Destino)}</p><div class="l"><span>Remit.</span><span>${esc(e.Remitente_Nombre)}</span></div><div class="l"><span>Dest.</span><span>${esc(e.Destinatario_Nombre)}</span></div>
    <div class="l"><span>Paquete</span><span>${esc(e.Descripcion_Paquete)}</span></div><div class="l"><span>Peso</span><span>${e.Peso_Kg} kg</span></div><hr><div class="l"><span>${esc(e.Estado_Pago)}</span><b>${money(e.Costo_Envio)}</b></div><p>${esc(e.Fecha_Registro)}</p>`, e.Codigo_Rastreo); }
 function waE() { let t = String(E.Destinatario_Telefono || '').replace(/\D/g, ''); if (t.length === 9) t = '51' + t;
-  const txt = `*Encomienda registrada*\nDe ${E.Origen} a ${E.Destino}\nCódigo de rastreo: *${E.Codigo_Rastreo}*\nClave de retiro: *${E.Clave_Retiro}*\n(Presente su DNI y esta clave al recoger)\nRastree aquí: ${location.origin}${location.pathname}`;
+  const txt = `*Encomienda registrada · ${BR.nombre}*\nDe ${E.Origen} a ${E.Destino}\nCódigo de rastreo: *${E.Codigo_Rastreo}*\nClave de retiro: *${E.Clave_Retiro}*\n(Presente su DNI y esta clave al recoger)\nRastree aquí: ${location.origin}${location.pathname}`;
   window.open('https://wa.me/' + t + '?text=' + encodeURIComponent(txt), '_blank'); }
 
 /* Boleto: imprimir, descargar, WhatsApp */
@@ -222,11 +227,11 @@ function drawB(b) {
   const c = $('bol-c'), W = 600, H = 860, x = c.getContext('2d'); c.width = W; c.height = H;
   const T = (s, px, py, f, col, al) => { x.font = f; x.fillStyle = col || '#0f172a'; x.textAlign = al || 'left'; x.fillText(String(s), px, py); };
   x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
-  const g = x.createLinearGradient(0, 0, W, 150); g.addColorStop(0, '#3b3be0'); g.addColorStop(1, '#a855f7'); x.fillStyle = g; x.fillRect(0, 0, W, 150);
-  T('ViajaExpress', 32, 66, '800 38px Arial', '#fff'); T('BOLETO DE VIAJE · ' + b.sede, 32, 104, '600 18px Arial', '#e0e7ff'); T(b.ID_Boleto, 32, 132, '700 16px monospace', '#fff');
-  T(b.origen, 32, 230, '800 38px Arial'); T('→', W / 2, 230, '800 36px Arial', '#5b5bf0', 'center'); T(b.destino, W - 32, 230, '800 38px Arial', '#0f172a', 'right');
+  const g = x.createLinearGradient(0, 0, W, 150); g.addColorStop(0, BR.color); g.addColorStop(1, BR.color + 'aa'); x.fillStyle = g; x.fillRect(0, 0, W, 150);
+  T(BR.nombre, 32, 66, '800 38px Arial', '#fff'); T('BOLETO DE VIAJE · ' + b.sede, 32, 104, '600 18px Arial', '#e0e7ff'); T(b.ID_Boleto, 32, 132, '700 16px monospace', '#fff');
+  T(b.origen, 32, 230, '800 38px Arial'); T('→', W / 2, 230, '800 36px Arial', BR.color, 'center'); T(b.destino, W - 32, 230, '800 38px Arial', '#0f172a', 'right');
   T('SALIDA', 32, 300, '700 14px Arial', '#64748b'); T(b.fecha + '  ' + b.hora, 32, 340, '800 30px Arial');
-  x.fillStyle = '#eef0ff'; x.fillRect(W - 200, 265, 168, 100); T('ASIENTO', W - 116, 292, '700 14px Arial', '#64748b', 'center'); T(b.Numero_Asiento, W - 116, 348, '800 56px Arial', '#5b5bf0', 'center');
+  x.fillStyle = '#eef0ff'; x.fillRect(W - 200, 265, 168, 100); T('ASIENTO', W - 116, 292, '700 14px Arial', '#64748b', 'center'); T(b.Numero_Asiento, W - 116, 348, '800 56px Arial', BR.color, 'center');
   [['PASAJERO', b.Nombre_Pasajero], ['DNI', b.DNI_Pasajero], ['BUS (PLACA)', b.placa], ['PAGO', b.Metodo_Pago + ' · S/ ' + Number(b.Precio_Pagado).toFixed(2)]]
     .forEach(([k, v], i) => { T(k, 32, 420 + i * 62, '700 14px Arial', '#64748b'); T(v, 32, 450 + i * 62, '700 22px Arial'); });
   x.strokeStyle = '#cbd5e1'; x.setLineDash([8, 8]); x.beginPath(); x.moveTo(20, 696); x.lineTo(W - 20, 696); x.stroke(); x.setLineDash([]);
@@ -234,12 +239,12 @@ function drawB(b) {
   T('Presente este boleto y su DNI', 185, 750, '600 18px Arial', '#475569'); T('al abordar. ¡Buen viaje!', 185, 778, '600 18px Arial', '#475569'); T('Emitido: ' + b.Fecha_Venta, 185, 816, '14px Arial', '#94a3b8');
 }
 function printB() { const b = B;
-  imprimir(`<h3>BOLETO DE VIAJE</h3><p>${esc(b.sede)}</p><hr><div class="l"><span>Boleto</span><b>${esc(b.ID_Boleto)}</b></div><div class="l"><span>Ruta</span><span>${esc(b.origen)}-${esc(b.destino)}</span></div>
+  imprimir(`<h3>${esc(BR.nombre)}</h3><p>BOLETO DE VIAJE · ${esc(b.sede)}</p><hr><div class="l"><span>Boleto</span><b>${esc(b.ID_Boleto)}</b></div><div class="l"><span>Ruta</span><span>${esc(b.origen)}-${esc(b.destino)}</span></div>
    <div class="l"><span>Salida</span><span>${esc(b.fecha)} ${esc(b.hora)}</span></div><div class="l"><span>Bus</span><span>${esc(b.placa)}</span></div><div class="l"><span>Asiento</span><b>${b.Numero_Asiento}</b></div><hr>
    <p>${esc(b.Nombre_Pasajero)}</p><p>DNI ${esc(b.DNI_Pasajero)}</p><hr><div class="l"><span>${esc(b.Metodo_Pago)}</span><b>${money(b.Precio_Pagado)}</b></div><p>${esc(b.Fecha_Venta)}</p>`, b.ID_Boleto); }
 function dlB() { $('bol-c').toBlob(bl => { const a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = 'boleto-' + B.ID_Boleto + '.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }); }
 async function waB() {
-  const txt = `*Boleto ViajaExpress*\n${B.origen} → ${B.destino}\nSalida: ${B.fecha} ${B.hora}\nAsiento: ${B.Numero_Asiento}\nPasajero: ${B.Nombre_Pasajero}\nBoleto: ${B.ID_Boleto}`;
+  const txt = `*Boleto ${BR.nombre}*\n${B.origen} → ${B.destino}\nSalida: ${B.fecha} ${B.hora}\nAsiento: ${B.Numero_Asiento}\nPasajero: ${B.Nombre_Pasajero}\nBoleto: ${B.ID_Boleto}`;
   const bl = await new Promise(r => $('bol-c').toBlob(r)), f = new File([bl], 'boleto-' + B.ID_Boleto + '.png', { type:'image/png' });
   if (navigator.canShare && navigator.canShare({ files:[f] })) { try { await navigator.share({ files:[f], text:txt }); return; } catch (e) { if (e.name === 'AbortError') return; } }
   let t = String(B.Telefono || '').replace(/\D/g, ''); if (t.length === 9) t = '51' + t;
@@ -275,15 +280,39 @@ function csvCaja() { if (!CJ) return toast('Primero consulta la caja', 1); const
   const csv = '\ufeff' + L.map(l => l.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type:'text/csv' })); a.download = 'caja-' + r.fecha + '.csv'; a.click(); }
 
-/* Admin: usuarios */
-function cargarU() { run(async () => { US = await api('usuarios');
-  $('usr-t').innerHTML = '<table><tr><th>Usuario</th><th>Nombre</th><th>Sede</th><th>Rol</th><th></th></tr>' + US.map((u, i) => `<tr><td>${esc(u.usuario)}</td><td>${esc(u.nombre)}</td><td>${esc(u.sede)}</td><td><span class="badge">${esc(u.rol)}</span></td>
+/* Marca por empresa */
+function marca(e) { BR = Object.assign({ nombre:'ViajaExpress', logo:'', color:'#5b5bf0', eslogan:'' }, Object.fromEntries(Object.entries(e || {}).filter(([k, v]) => v)));
+  const r = document.documentElement.style; r.setProperty('--pri', BR.color); r.setProperty('--pri2', `color-mix(in srgb, ${BR.color} 60%, #ec4899)`); r.setProperty('--soft', `color-mix(in srgb, ${BR.color} 12%, var(--card))`);
+  const lg = BR.logo ? `<img src="${esc(BR.logo)}" alt="" style="height:34px;vertical-align:middle;border-radius:8px;margin-right:8px">` : '🚌 ';
+  $('br-logo').innerHTML = lg + esc(BR.nombre); $('br-pub').innerHTML = lg + esc(BR.nombre); $('br-lh').textContent = 'Bienvenido a ' + BR.nombre;
+  if (BR.eslogan) $('br-h').textContent = BR.eslogan; document.title = BR.nombre; }
+async function initPub() { marca(null); $('card-viajes').hidden = !EID;
+  if (EID) { try { marca(await api('empresa', { e:EID })); } catch (e) { toast(e, 1); $('card-viajes').hidden = true; } } }
+function copiar(id) { const u = location.origin + location.pathname + '?e=' + (id || S.emp); navigator.clipboard.writeText(u).then(() => toast('Enlace copiado'), () => prompt('Copia este enlace:', u)); }
+
+/* SuperAdmin: empresas */
+function cargarEmp() { run(async () => { EM = await api('empresas');
+  $('emp-t').innerHTML = '<table><tr><th>Empresa</th><th>Código</th><th>Estado</th><th>Vence</th><th>Enlace</th><th></th></tr>' + EM.map((e, i) => `<tr><td><span style="display:inline-block;width:12px;height:12px;border-radius:4px;background:${esc(e.color)};margin-right:6px"></span><b>${esc(e.nombre)}</b></td><td>${esc(e.id)}</td>
+   <td><span class="badge ${e.estado === 'Activo' ? 'ok' : 'low'}">${esc(e.estado)}</span></td><td>${esc(e.vence || '—')}</td><td><button class="sec sm" onclick="copiar('${esc(e.id)}')">Copiar</button></td><td><button class="sec sm" onclick="editE(${i})">Editar</button></td></tr>`).join('') + '</table>'; }); }
+function editE(i) { const e = EM[i] || { id:'', nombre:'', eslogan:'', logo:'', color:'#5b5bf0', estado:'Activo', vence:'' };
+  [['em-id','id'],['em-n','nombre'],['em-s','eslogan'],['em-l','logo'],['em-c','color'],['em-e','estado'],['em-v','vence']].forEach(([a, b]) => $(a).value = e[b] || ''); abrir('m-emp'); }
+function saveE() { run(async () => { await api('guardarEmpresa', { id:$('em-id').value, nombre:$('em-n').value, eslogan:$('em-s').value, logo:$('em-l').value, color:$('em-c').value, estado:$('em-e').value, vence:$('em-v').value });
+  cerrar('m-emp'); toast('Empresa guardada'); cargarEmp(); }); }
+
+/* Usuarios (Admin: su empresa · SuperAdmin: todas) */
+function cargarU() { run(async () => { US = await api('usuarios'); const sa = S.rol === 'SuperAdmin'; if (sa && !EM.length) EM = await api('empresas');
+  $('usr-t').innerHTML = '<table><tr><th>Usuario</th><th>Nombre</th>' + (sa ? '<th>Empresa</th>' : '') + '<th>Sede</th><th>Rol</th><th></th></tr>' + US.map((u, i) => `<tr><td>${esc(u.usuario)}</td><td>${esc(u.nombre)}</td>${sa ? `<td>${esc(u.empresa || '—')}</td>` : ''}<td>${esc(u.sede)}</td><td><span class="badge">${esc(u.rol)}</span></td>
    <td><button class="sec sm" onclick="editU(${i})">Editar</button> <button class="del sm" onclick="delU(${i})">Eliminar</button></td></tr>`).join('') + '</table>'; }); }
-function editU(i) { const u = US[i] || { usuario:'', nombre:'', sede:S.sede, rol:'Vendedor' }; $('u-tit').textContent = i < 0 ? 'Nuevo usuario' : 'Editar usuario';
+function editU(i) { const sa = S.rol === 'SuperAdmin', u = US[i] || { usuario:'', nombre:'', sede:S.sede, rol:'Vendedor', empresa: EM[0] ? EM[0].id : '' };
+  $('u-tit').textContent = i < 0 ? 'Nuevo usuario' : 'Editar usuario'; $('u-ew').hidden = !sa;
+  $('u-e').innerHTML = EM.map(e => `<option value="${esc(e.id)}">${esc(e.nombre)}</option>`).join(''); $('u-e').value = u.empresa; $('u-e').disabled = i >= 0;
+  $('u-r').innerHTML = ['Vendedor', 'Almacen', 'Admin'].concat(sa ? ['SuperAdmin'] : []).map(r => `<option>${r}</option>`).join('');
   $('u-u').value = u.usuario; $('u-u').disabled = i >= 0; $('u-n').value = u.nombre; $('u-s').value = u.sede; $('u-r').value = u.rol; $('u-p').value = '';
   $('u-pl').textContent = i < 0 ? 'Contraseña (mín. 6)' : 'Nueva contraseña (vacío = no cambiar)'; abrir('m-usr'); }
-function saveU() { run(async () => { await api('guardarUsuario', { usuario:$('u-u').value, nombre:$('u-n').value, sede:$('u-s').value, rol:$('u-r').value, password:$('u-p').value }); cerrar('m-usr'); toast('Usuario guardado'); cargarU(); }); }
-function delU(i) { if (confirm('¿Eliminar a ' + US[i].usuario + '?')) run(async () => { await api('eliminarUsuario', { usuario:US[i].usuario }); toast('Usuario eliminado'); cargarU(); }); }
+function saveU() { run(async () => { const sa = S.rol === 'SuperAdmin', rol = $('u-r').value;
+  await api('guardarUsuario', { usuario:$('u-u').value, nombre:$('u-n').value, sede:$('u-s').value, rol, password:$('u-p').value, empresa: sa && rol !== 'SuperAdmin' ? $('u-e').value : '' });
+  cerrar('m-usr'); toast('Usuario guardado'); cargarU(); }); }
+function delU(i) { if (confirm('¿Eliminar a ' + US[i].usuario + '?')) run(async () => { await api('eliminarUsuario', { usuario:US[i].usuario, empresa:US[i].empresa }); toast('Usuario eliminado'); cargarU(); }); }
 
 /* Admin: viajes */
 function cargarV() { run(async () => { VA = await api('viajesAdmin');
@@ -295,7 +324,7 @@ function saveV() { run(async () => { await api('guardarViaje', { id:$('x-id').va
   cerrar('m-via'); toast('Viaje guardado'); cargarV(); }); }
 
 $('d-f').value = $('c-f').value = $('c-h').value = new Date().toLocaleDateString('en-CA');
-if (S) entrar();
+if (S) entrar(); else initPub();
 </script>
 </body>
 </html>
